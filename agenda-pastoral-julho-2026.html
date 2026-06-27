@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agenda Pastoral — Julho 2026 | Paróquia São Cristóvão e São Benedito</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&family=Lato+Italic&display=swap');
+
+  :root {
+    --ouro: #B8860B;
+    --ouro-claro: #D4A820;
+    --azul-profundo: #1A2744;
+    --azul-medio: #2C3E6B;
+    --azul-claro: #3D5491;
+    --marfim: #F8F5EE;
+    --bege: #EDE7D8;
+    --cinza-texto: #3A3A3A;
+    --cinza-leve: #F0EDE6;
+    --vermelho-festa: #8B1A1A;
+    --verde-conf: #1A5C2A;
+    --laranja-novena: #C45A00;
+    --branco: #FFFFFF;
+    --sombra: rgba(26,39,68,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--azul-profundo);
+    color: var(--cinza-texto);
+    min-height: 100vh;
+  }
+
+  /* ─── TOPO ─── */
+  header {
+    background: linear-gradient(160deg, var(--azul-profundo) 0%, var(--azul-medio) 60%, var(--azul-profundo) 100%);
+    border-bottom: 3px solid var(--ouro);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .header-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cruz-icone {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .header-title h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    color: var(--ouro-claro);
+    line-height: 1.3;
+    letter-spacing: 0.03em;
+  }
+
+  .header-title p {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all 0.18s;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .btn-ouro {
+    background: var(--ouro);
+    color: var(--branco);
+  }
+  .btn-ouro:hover { background: var(--ouro-claro); }
+
+  .btn-outline {
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.35);
+    color: rgba(255,255,255,0.8);
+  }
+  .btn-outline:hover { border-color: var(--ouro-claro); color: var(--ouro-claro); }
+
+  .btn-perigo {
+    background: transparent;
+    border: 1.5px solid #c0392b;
+    color: #e74c3c;
+  }
+  .btn-perigo:hover { background: #c0392b; color: #fff; }
+
+  /* ─── BANNER NOVENA ─── */
+  .banner-novena {
+    background: linear-gradient(135deg, var(--vermelho-festa) 0%, var(--laranja-novena) 100%);
+    color: white;
+    text-align: center;
+    padding: 10px 24px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    border-bottom: 2px solid var(--ouro);
+  }
+
+  .banner-novena span { opacity: 0.75; font-family: 'Lato', sans-serif; font-size: 0.75rem; font-weight: 400; }
+
+  /* ─── FILTROS ─── */
+  .filtros-bar {
+    background: var(--marfim);
+    border-bottom: 1px solid #DDD5C0;
+    padding: 10px 24px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .filtros-bar label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--azul-profundo);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .filtro-select, .filtro-input {
+    padding: 6px 12px;
+    border: 1.5px solid #C8C0AC;
+    border-radius: 6px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.8rem;
+    background: white;
+    color: var(--cinza-texto);
+    transition: border-color 0.15s;
+  }
+
+  .filtro-select:focus, .filtro-input:focus {
+    outline: none;
+    border-color: var(--azul-claro);
+  }
+
+  .filtro-input { width: 200px; }
+
+  .contador-badge {
+    background: var(--azul-profundo);
+    color: var(--ouro-claro);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-left: auto;
+  }
+
+  /* ─── LAYOUT PRINCIPAL ─── */
+  .main-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+    background: var(--marfim);
+    min-height: calc(100vh - 130px);
+  }
+
+  /* ─── DIA CARD ─── */
+  .dia-section {
+    margin-bottom: 6px;
+  }
+
+  .dia-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 10px 16px;
+    border-radius: 8px 8px 0 0;
+    background: var(--azul-profundo);
+    color: white;
+    user-select: none;
+    transition: background 0.15s;
+    position: relative;
+  }
+
+  .dia-header:hover { background: var(--azul-medio); }
+
+  .dia-header.novena { background: linear-gradient(90deg, var(--vermelho-festa), #A02020); }
+  .dia-header.festa  { background: linear-gradient(90deg, var(--ouro), #9A6E00); color: var(--azul-profundo); }
+
+  .dia-num {
+    font-family: 'Cinzel', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+    min-width: 40px;
+    text-align: center;
+    opacity: 0.95;
+  }
+
+  .dia-info h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .dia-info p {
+    font-size: 0.72rem;
+    opacity: 0.7;
+    margin-top: 2px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .dia-badge-wrap {
+    margin-left: auto;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .badge {
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .badge-novena  { background: var(--laranja-novena); color: white; }
+  .badge-festa   { background: var(--vermelho-festa); color: white; }
+  .badge-romaria { background: #5B1A8B; color: white; }
+  .badge-reuniao { background: var(--verde-conf); color: white; }
+
+  .colapso-icone {
+    font-size: 0.75rem;
+    transition: transform 0.2s;
+    opacity: 0.7;
+    margin-left: 4px;
+  }
+
+  .colapso-icone.aberto { transform: rotate(180deg); }
+
+  /* ─── TABELA DE EVENTOS ─── */
+  .dia-eventos {
+    display: none;
+    background: white;
+    border-radius: 0 0 8px 8px;
+    border: 1px solid #DDD5C0;
+    border-top: none;
+    overflow: hidden;
+  }
+
+  .dia-eventos.aberto { display: block; }
+
+  .eventos-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .eventos-table thead th {
+    background: var(--bege);
+    padding: 8px 12px;
+    text-align: left;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--azul-profundo);
+    border-bottom: 1px solid #DDD5C0;
+  }
+
+  .eventos-table tbody tr {
+    border-bottom: 1px solid #F0EBE0;
+    transition: background 0.1s;
+  }
+
+  .eventos-table tbody tr:hover { background: #FEFBF5; }
+  .eventos-table tbody tr:last-child { border-bottom: none; }
+
+  .eventos-table tbody tr.destaque { background: #FFF8EC; }
+  .eventos-table tbody tr.destaque:hover { background: #FFF3DA; }
+
+  .eventos-table td {
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    vertical-align: top;
+    line-height: 1.45;
+  }
+
+  .td-horario {
+    font-weight: 700;
+    color: var(--azul-profundo);
+    white-space: nowrap;
+    width: 100px;
+    font-size: 0.88rem;
+  }
+
+  .td-atividade { min-width: 240px; }
+
+  .td-local {
+    color: var(--azul-claro);
+    font-size: 0.78rem;
+    width: 150px;
+  }
+
+  .td-resp {
+    color: var(--verde-conf);
+    font-size: 0.78rem;
+    font-weight: 700;
+    width: 160px;
+  }
+
+  .td-status { width: 110px; }
+
+  .td-acoes { width: 90px; text-align: center; }
+
+  /* ─── STATUS CHIPS ─── */
+  .status-chip {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+  }
+
+  .status-pendente  { background: #FFF3CD; color: #856404; }
+  .status-confirmado{ background: #D1E7DD; color: #0A5C36; }
+  .status-cancelado { background: #F8D7DA; color: #842029; }
+  .status-realizado { background: #CFE2FF; color: #084298; }
+
+  /* ─── BOTÕES DE AÇÃO NA LINHA ─── */
+  .btn-acao {
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    font-weight: 700;
+  }
+  .btn-editar  { background: #E8F0FE; color: var(--azul-claro); }
+  .btn-editar:hover  { background: var(--azul-claro); color: white; }
+  .btn-excluir { background: #FDECEA; color: #c0392b; margin-top: 4px; }
+  .btn-excluir:hover { background: #c0392b; color: white; }
+
+  /* ─── ADICIONAR EVENTO ─── */
+  .add-evento-row {
+    background: #F8FFFE;
+    border-top: 1px dashed #C8C0AC;
+  }
+  .add-evento-row td {
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    color: var(--azul-claro);
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .add-evento-row:hover td { background: #EEF6FF; }
+
+  /* ─── MODAL EDITAR ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,20,50,0.65);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.visivel { display: flex; }
+
+  .modal-caixa {
+    background: white;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 560px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    overflow: hidden;
+  }
+
+  .modal-header {
+    background: var(--azul-profundo);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .modal-header h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--ouro-claro);
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+  }
+
+  .modal-fechar {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    font-size: 1.3rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 4px;
+  }
+  .modal-fechar:hover { color: white; }
+
+  .modal-corpo {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .modal-corpo .campo-full { grid-column: 1 / -1; }
+
+  .campo label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--azul-profundo);
+    margin-bottom: 5px;
+  }
+
+  .campo input, .campo select, .campo textarea {
+    width: 100%;
+    padding: 8px 11px;
+    border: 1.5px solid #C8C0AC;
+    border-radius: 6px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.83rem;
+    color: var(--cinza-texto);
+    transition: border-color 0.15s;
+    background: white;
+  }
+
+  .campo input:focus, .campo select:focus, .campo textarea:focus {
+    outline: none;
+    border-color: var(--azul-claro);
+    box-shadow: 0 0 0 3px rgba(61,84,145,0.12);
+  }
+
+  .campo textarea { resize: vertical; min-height: 70px; }
+
+  .modal-footer {
+    padding: 14px 20px;
+    background: var(--bege);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid #DDD5C0;
+  }
+
+  /* ─── LEGENDA ─── */
+  .legenda {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 10px 24px;
+    background: #EDE7D8;
+    border-bottom: 1px solid #DDD5C0;
+    font-size: 0.72rem;
+  }
+
+  .legenda-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--cinza-texto);
+  }
+
+  .legenda-cor {
+    width: 12px; height: 12px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* ─── NOVENA DETALHE ─── */
+  .novena-detalhe {
+    background: linear-gradient(135deg, #FFF8EC 0%, #FFF3DC 100%);
+    border-left: 4px solid var(--laranja-novena);
+    padding: 12px 16px;
+    margin: 4px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.8rem;
+  }
+
+  .novena-detalhe .tema {
+    font-family: 'Cinzel', serif;
+    color: var(--laranja-novena);
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+  }
+
+  .novena-detalhe .biblica {
+    color: #666;
+    font-style: italic;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .novena-detalhe .convidados {
+    margin-top: 6px;
+    font-size: 0.73rem;
+    color: var(--azul-profundo);
+    font-weight: 700;
+  }
+
+  .novena-detalhe .convidados-lista {
+    margin-top: 3px;
+    font-size: 0.72rem;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  /* ─── SUMÁRIO STATS ─── */
+  .stats-bar {
+    display: flex;
+    gap: 16px;
+    padding: 14px 24px;
+    background: var(--azul-profundo);
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+    flex: 1;
+    min-width: 80px;
+  }
+
+  .stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: var(--ouro-claro);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 3px;
+  }
+
+  .stat-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.12);
+    align-self: stretch;
+  }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--azul-profundo);
+    color: white;
+    border-left: 4px solid var(--ouro-claro);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 2000;
+    max-width: 320px;
+  }
+
+  .toast.visivel {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* ─── RESPONSIVO ─── */
+  @media (max-width: 768px) {
+    .td-local, .td-resp { display: none; }
+    .filtro-input { width: 140px; }
+    .modal-corpo { grid-template-columns: 1fr; }
+    .modal-corpo .campo-full { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-title">
+      <svg class="cruz-icone" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="15" y="2" width="6" height="32" rx="1" fill="#B8860B"/>
+        <rect x="4" y="10" width="28" height="6" rx="1" fill="#B8860B"/>
+        <circle cx="18" cy="13" r="3" fill="#D4A820" opacity="0.5"/>
+      </svg>
+      <div>
+        <h1>Paróquia São Cristóvão e São Benedito</h1>
+        <p>Agenda Pastoral — Julho 2026 · Extrema/MG</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <button class="btn btn-outline" onclick="expandirTodos()">▼ Expandir Todos</button>
+      <button class="btn btn-outline" onclick="recolherTodos()">▲ Recolher</button>
+      <button class="btn btn-ouro" onclick="exportarCSV()">⬇ Exportar CSV</button>
+      <button class="btn btn-outline" onclick="imprimirAgenda()">🖨 Imprimir</button>
+    </div>
+  </div>
+</header>
+
+<!-- BANNER -->
+<div class="banner-novena">
+  ✝ NOVENA E FESTA DE SÃO CRISTÓVÃO 2026 — 16 a 26 de Julho &nbsp;|&nbsp;
+  <span>"Com São Cristóvão, peregrinos da Eucaristia: caminho do amor, da unidade e da missão"</span>
+  &nbsp;|&nbsp; 🎉 10 ANOS DA PARÓQUIA
+</div>
+
+<!-- STATS -->
+<div class="stats-bar" id="statsBar">
+  <div class="stat-item">
+    <div class="stat-num" id="statTotal">—</div>
+    <div class="stat-label">Eventos</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num" id="statConfirmado">—</div>
+    <div class="stat-label">Confirmados</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num" id="statPendente">—</div>
+    <div class="stat-label">Pendentes</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num" id="statCancelado">—</div>
+    <div class="stat-label">Cancelados</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num" id="statRealizado">—</div>
+    <div class="stat-label">Realizados</div>
+  </div>
+</div>
+
+<!-- FILTROS -->
+<div class="filtros-bar">
+  <label>Filtrar:</label>
+  <input type="text" class="filtro-input" id="filtroBusca" placeholder="Atividade, local, responsável..." oninput="filtrar()">
+  <select class="filtro-select" id="filtroStatus" onchange="filtrar()">
+    <option value="">Todos os status</option>
+    <option value="pendente">Pendente</option>
+    <option value="confirmado">Confirmado</option>
+    <option value="cancelado">Cancelado</option>
+    <option value="realizado">Realizado</option>
+  </select>
+  <select class="filtro-select" id="filtroResp" onchange="filtrar()">
+    <option value="">Todos os responsáveis</option>
+  </select>
+  <div class="contador-badge" id="contadorFiltro">Carregando...</div>
+</div>
+
+<!-- LEGENDA -->
+<div class="legenda">
+  <span style="font-weight:700;color:var(--azul-profundo);font-size:0.73rem;text-transform:uppercase;letter-spacing:0.06em;">Legenda:</span>
+  <div class="legenda-item"><div class="legenda-cor" style="background:#1A2744"></div> Dia Normal</div>
+  <div class="legenda-item"><div class="legenda-cor" style="background:#8B1A1A"></div> Novena (16–24/07)</div>
+  <div class="legenda-item"><div class="legenda-cor" style="background:#B8860B"></div> Festa do Padroeiro (25–26/07)</div>
+  <div class="legenda-item"><div class="legenda-cor" style="background:#FFF3CD;border:1px solid #856404"></div> Destaque / Bolded</div>
+  <div class="legenda-item">Clique no dia para expandir • Clique no status para alterar</div>
+</div>
+
+<!-- CONTEÚDO PRINCIPAL -->
+<div class="main-wrap" id="mainWrap">
+  <!-- Gerado por JS -->
+</div>
+
+<!-- MODAL EDITAR/ADICIONAR EVENTO -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-caixa">
+    <div class="modal-header">
+      <h2 id="modalTitulo">Editar Evento</h2>
+      <button class="modal-fechar" onclick="fecharModal()">✕</button>
+    </div>
+    <div class="modal-corpo">
+      <input type="hidden" id="editDiaIdx">
+      <input type="hidden" id="editEventoIdx">
+      <div class="campo">
+        <label>Horário</label>
+        <input type="text" id="editHorario" placeholder="ex: 19h ou 9h-11h30">
+      </div>
+      <div class="campo">
+        <label>Status</label>
+        <select id="editStatus">
+          <option value="pendente">Pendente</option>
+          <option value="confirmado">Confirmado</option>
+          <option value="cancelado">Cancelado</option>
+          <option value="realizado">Realizado</option>
+        </select>
+      </div>
+      <div class="campo campo-full">
+        <label>Atividade / Celebração</label>
+        <textarea id="editAtividade" rows="3" placeholder="Descrição da atividade..."></textarea>
+      </div>
+      <div class="campo">
+        <label>Local</label>
+        <input type="text" id="editLocal" placeholder="ex: Matriz, Campo...">
+      </div>
+      <div class="campo">
+        <label>Responsável</label>
+        <input type="text" id="editResp" placeholder="ex: Pe. Robson">
+      </div>
+      <div class="campo campo-full">
+        <label>Observações</label>
+        <input type="text" id="editObs" placeholder="Notas adicionais...">
+      </div>
+      <div class="campo">
+        <label>Destacar linha?</label>
+        <select id="editDestaque">
+          <option value="false">Não</option>
+          <option value="true">Sim (negrito/dourado)</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="fecharModal()" style="border-color:#999;color:#666">Cancelar</button>
+      <button class="btn btn-ouro" onclick="salvarEvento()">✓ Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════
+//  DADOS INICIAIS (estrutura do calendário)
+// ══════════════════════════════════════════
+const DIAS_INIT = [
+  {
+    dia: 1, semana: "4ª Feira", tipo: "normal",
+    tags: ["7º dia da Peregrinação"],
+    eventos: [
+      { h: "9h–11h30", at: "Reservado para sair pedir prendas com festeiros", loc: "...", resp: "Pe. Robson", dest: false },
+      { h: "14h–17h", at: "Reservado para sair pedir prendas com festeiros", loc: "...", resp: "Pe. Robson", dest: false },
+      { h: "19h", at: "Missa na comunidade Sagrada Família e São Nicolau com visita das imagens dos padroeiros", loc: "Matão", resp: "Pe. Robson e Festeiros", dest: true },
+      { h: "19h30", at: "Missa votiva de São Benedito – Festeiros de SB", loc: "Matriz", resp: "Pe. Octávio", dest: true },
+      { h: "19h30", at: "Celebração no Setor Nossa Senhora de Lourdes", loc: "Tenentes - 1", resp: "Diác. Wagner", dest: false }
+    ]
+  },
+  {
+    dia: 2, semana: "5ª Feira", tipo: "normal",
+    tags: ["8º dia da Peregrinação"],
+    eventos: [
+      { h: "15h30", at: "Missa e Bênção do Santíssimo", loc: "Matriz", resp: "Pe. Octávio", dest: false },
+      { h: "19h", at: "Celebração na comunidade Nossa Senhora de Fátima com visita das imagens dos padroeiros", loc: "Cachoeira", resp: "Sem. Pedro e Festeiros", dest: true },
+      { h: "19h30", at: "Celebração no Setor Nossa Senhora Desatadora de Nós", loc: "Tenentes - 2", resp: "Diác. Wagner", dest: false }
+    ]
+  },
+  {
+    dia: 3, semana: "6ª Feira", tipo: "normal",
+    tags: ["Sagrado Coração", "9º dia da Peregrinação"],
+    eventos: [
+      { h: "18h", at: "Hora Santa Vocacional", loc: "Matriz / Juncal / São Bento", resp: "Apostolado", dest: false },
+      { h: "19h30", at: "Celebração com visita das imagens dos padroeiros", loc: "São Bento", resp: "Sem. Pedro e Festeiros", dest: true },
+      { h: "19h30", at: "Missa e Bênção do Santíssimo", loc: "Juncal", resp: "Pe. Octávio", dest: false },
+      { h: "19h30", at: "Celebração do Sagrado Coração de Jesus", loc: "Matriz", resp: "Diác. Wagner", dest: false }
+    ]
+  },
+  {
+    dia: 4, semana: "Sábado", tipo: "normal",
+    tags: ["ROMARIA ARQUIDIOCESANA", "Cozinha de SC"],
+    eventos: [
+      { h: "8h–12h", at: "Atendimento Paroquial", loc: "Secretaria Paroquial", resp: "Caio e Simone", dest: false },
+      { h: "17h30", at: "Celebração na Comunidade São Judas", loc: "Ponte Nova", resp: "Sem. Pedro", dest: false },
+      { h: "19h30", at: "Missa", loc: "Matriz", resp: "Pe. Octávio", dest: false }
+    ]
+  },
+  {
+    dia: 5, semana: "Domingo", tipo: "normal",
+    tags: ["Reunião da Pastoral da Acolhida", "10º dia da Peregrinação", "Cozinha de SC"],
+    eventos: [
+      { h: "7h", at: "Celebração", loc: "Matriz", resp: "Sem. Pedro", dest: false },
+      { h: "9h", at: "Missa na comunidade São Benedito com visita das imagens dos padroeiros", loc: "Pessegueiros de Baixo", resp: "Pe. Octávio e Festeiros", dest: true },
+      { h: "9h", at: "Celebração", loc: "Juncal", resp: "Sem. Pedro", dest: false },
+      { h: "9h", at: "Celebração", loc: "São Bento", resp: "Diác. Wagner", dest: false },
+      { h: "9h", at: "Celebração", loc: "Godoi", resp: "Eduardo Lima", dest: false },
+      { h: "11h", at: "Missa", loc: "Matriz", resp: "Pe. Octávio", dest: false },
+      { h: "16h", at: "Celebração", loc: "Fronteira", resp: "Sem. Pedro", dest: false },
+      { h: "18h", at: "Celebração", loc: "Matriz", resp: "Diác. Wagner", dest: false },
+      { h: "20h", at: "Celebração", loc: "Matriz", resp: "Sem. Pedro", dest: false }
+    ]
+  },
+  {
+    dia: 6, semana: "2ª Feira", tipo: "normal",
+    tags: ["11º dia da Peregrinação"],
+    eventos: [
+      { h: "19h", at: "Terço para as almas", loc: "Cruz das almas", resp: "TH", dest: true },
+      { h: "19h", at: "Missa na comunidade Santo Antônio com visita das imagens dos padroeiros", loc: "Pires", resp: "Pe. Robson e Festeiros", dest: true },
+      { h: "19h30", at: "Missa na intenção de todas as almas", loc: "Matriz", resp: "Pe. Octávio", dest: true }
+    ]
+  },
+  {
+    dia: 7, semana: "3ª Feira", tipo: "normal",
+    tags: ["12º dia da Peregrinação"],
+    eventos: [
+      { h: "9h–11h30", at: "Reservado para sair pedir prendas com festeiros", loc: "...", resp: "Pe. Robson", dest: false },
+      { h: "14h–17h", at: "Reservado para sair pedir prendas com festeiros", loc: "...", resp: "Pe. Robson", dest: false },
+      { h: "19h", at: "Missa na comunidade São Francisco de Assis com visita das imagens dos padroeiros", loc: "Pessegueiros de Cima", resp: "Pe. Robson e Festeiros", dest: true }
+    ]
+  },
+  {
+    dia: 8, semana: "4ª Feira", tipo: "normal",
+    tags: ["13º dia da Peregrinação"],
+    eventos: [
+      { h: "9h–11h30", at: "Reservado para sair pedir prendas com festeiros", loc: "...", resp: "Pe. Robson", dest: false },
+      { h: "14h–17h", at: "Reservado para sair pedir prendas com festeiros", loc: "...", resp: "Pe. Robson", dest: false },
+      { h: "19h", at: "Missa na comunidade Santo Expedito com visita das imagens dos padroeiros", loc: "Tenentes Rural 2", resp: "Pe. Octávio e Festeiros", dest: true },
+      { h: "19h30", at: "Missa na intenção da saúde", loc: "Matriz", resp: "Pe. Robson", dest: true }
+    ]
+  },
+  {
+    dia: 9, semana: "5ª Feira", tipo: "normal",
+    tags: ["14º dia da Peregrinação"],
+    eventos: [
+      { h: "9h–11h30", at: "Atendimento de confissões", loc: "Matriz", resp: "Pe. Robson", dest: false },
+      { h: "15h30", at: "Missa e Bênção do Santíssimo", loc: "Matriz", resp: "Pe. Robson", dest: false },
+      { h: "19h", at: "Missa na comunidade São João Paulo II com visita das imagens dos padroeiros", loc: "Campos Olivotti", resp: "Pe. Octávio e Festeiros", dest: true },
+      { h: "19h15", at: "Grupo de Oração Efatá", loc: "Matriz", resp: "Efatá", dest: false },
+      { h: "19h30", at: "Missa (1º dia) do Tríduo de São Bento", loc: "Tenentes Urbano", resp: "Pe. João Pedro", dest: false }
+    ]
+  },
+  {
+    dia: 10, semana: "6ª Feira", tipo: "normal",
+    tags: ["Reunião da Liturgia", "15º dia da Peregrinação"],
+    eventos: [
+      { h: "9h–11h30", at: "Reservado para sair pedir prendas com festeiros", loc: "...", resp: "Pe. Robson", dest: false },
+      { h: "14h–17h", at: "Reservado para sair pedir prendas com festeiros", loc: "...", resp: "Pe. Robson", dest: false },
+      { h: "19h", at: "Missa na comunidade São José com visita das imagens dos padroeiros", loc: "Fisgão", resp: "Pe. Robson e Festeiros", dest: true },
+      { h: "19h30", at: "Celebração (2º dia) do Tríduo de São Bento", loc: "Tenentes Urbano", resp: "Diác. Wagner", dest: false }
+    ]
+  },
+  {
+    dia: 11, semana: "Sábado", tipo: "normal",
+    tags: ["DIA DE SÃO BENTO", "16º dia da Peregrinação", "Cozinha de SC"],
+    eventos: [
+      { h: "8h–12h", at: "Atendimento Paroquial", loc: "Secretaria", resp: "Caio e Simone", dest: false },
+      { h: "17h30", at: "Celebração na comunidade São Judas", loc: "São Judas", resp: "Diác. Wagner", dest: false },
+      { h: "17h30", at: "Missa do (3º dia) do Tríduo de São Bento", loc: "Tenentes Urbano", resp: "Pe. Robson", dest: false },
+      { h: "19h30", at: "Celebração na Comunidade Fátima com visita das imagens dos padroeiros", loc: "Cuica", resp: "Diác. Wagner e Festeiros", dest: true },
+      { h: "19h30", at: "Missa", loc: "Matriz", resp: "Pe. Robson", dest: false }
+    ]
+  },
+  {
+    dia: 12, semana: "Domingo", tipo: "normal",
+    tags: ["17º dia da Peregrinação", "Cozinha de SC"],
+    eventos: [
+      { h: "7h", at: "Missa", loc: "Matriz", resp: "Pe. Robson", dest: false },
+      { h: "9h", at: "Celebração", loc: "Godoi", resp: "Diác. Wagner", dest: false },
+      { h: "9h", at: "Missa na comunidade N S Aparecida", loc: "Juncal", resp: "Pe. Robson", dest: false },
+      { h: "11h", at: "Missa (marcar batizado neste horário)", loc: "Matriz", resp: "Pe. Robson", dest: false },
+      { h: "16h", at: "Missa de encerramento da festa de São Bento", loc: "Tenentes Urbano", resp: "Pe. Octávio", dest: true },
+      { h: "16h", at: "Missa na comunidade Santo Antônio com visita das imagens dos padroeiros", loc: "Furnas", resp: "Pe. Robson e Festeiros", dest: true },
+      { h: "16h", at: "Celebração", loc: "Fronteira", resp: "Diác. Wagner", dest: false },
+      { h: "18h", at: "Missa", loc: "Matriz", resp: "Pe. Robson", dest: false },
+      { h: "20h", at: "Missa", loc: "Matriz", resp: "Pe. Robson", dest: false }
+    ]
+  },
+  {
+    dia: 13, semana: "2ª Feira", tipo: "normal",
+    tags: ["18º dia da Peregrinação"],
+    eventos: [
+      { h: "19h", at: "Missa na comunidade Santa Luzia com visita das imagens dos padroeiros", loc: "Recanto do Sol", resp: "Pe. Octávio e Festeiros", dest: true },
+      { h: "19h30", at: "Terço dos Homens", loc: "Matriz", resp: "Coordenação", dest: false }
+    ]
+  },
+  {
+    dia: 14, semana: "3ª Feira", tipo: "normal",
+    tags: ["19º dia da Peregrinação"],
+    eventos: [
+      { h: "14h–17h", at: "Atendimento Paroquial", loc: "Secretaria Paroquial", resp: "Pe. Robson", dest: false },
+      { h: "19h", at: "Missa na comunidade São Benedito com visita das imagens dos padroeiros", loc: "Fronteira", resp: "Pe. Robson e Festeiros", dest: true },
+      { h: "19h", at: "Missa na comunidade São João Batista", loc: "Portal", resp: "Pe. Octávio", dest: true }
+    ]
+  },
+  {
+    dia: 15, semana: "4ª Feira", tipo: "normal",
+    tags: ["20º dia da Peregrinação"],
+    eventos: [
+      { h: "15h", at: "Missa no Hospital", loc: "São Lucas", resp: "Pe. Robson", dest: false },
+      { h: "19h", at: "Missa na comunidade São Judas com visita das imagens dos padroeiros", loc: "Ponte Nova", resp: "Pe. Robson e Festeiros", dest: true },
+      { h: "19h", at: "Missa", loc: "São Brás", resp: "Pe. Octávio", dest: false }
+    ]
+  },
+  // === NOVENA ===
+  {
+    dia: 16, semana: "5ª Feira", tipo: "novena",
+    tags: ["1º Dia da Novena"],
+    novena: {
+      tema: "Eucaristia: alimento dos peregrinos da esperança",
+      biblica: '"Eu sou o pão da vida." (Jo 6,35) | "levantou-se, comeu e bebeu; fortalecido por aquele alimento caminhou quarenta dias..." (1Rs 19,8)',
+      entrada: "Festeiros de São Cristóvão 2026",
+      convidados: "MECE · Catequese Paroquial (1ª Eucaristia, Crisma, Catecumenato) · Comunidade São Judas (Ponte Nova) · N S Aparecida (Morbidelli) · Salto de Cima · Santa Luzia (Recanto do Sol) · São João Paulo II (Campos Olivotti)"
+    },
+    eventos: [
+      { h: "9h–11h30", at: "Atendimento de confissões", loc: "Matriz", resp: "Pe. Robson", dest: false },
+      { h: "15h30", at: "Missa e Bênção do Santíssimo", loc: "Matriz", resp: "Pe. Robson", dest: false },
+      { h: "18h", at: "Hora Santa (com os MECE)", loc: "Matriz", resp: "MECE", dest: false },
+      { h: "18h30", at: "Bênção do Santíssimo", loc: "Matriz", resp: "Diác. Wagner", dest: false },
+      { h: "19h", at: "Santa Missa da Novena (1º dia) — Celebrante: Pe. Luciano Aparecido Pereira (Itajubá/MG)", loc: "Matriz", resp: "Pe. Luciano Ap.", dest: true },
+      { h: "20h30", at: "AJUDE e Apresentação Musical com Rafael Lopes", loc: "Centro Pastoral", resp: "Festeiros", dest: true }
+    ]
+  },
+  {
+    dia: 17, semana: "6ª Feira", tipo: "novena",
+    tags: ["2º Dia da Novena"],
+    novena: {
+      tema: "Com São Cristóvão, levamos Cristo pelos caminhos do mundo",
+      biblica: '"Ide pelo mundo inteiro e anunciai o Evangelho." (Mc 16,15)',
+      entrada: "Festeiros de São Benedito 2026",
+      convidados: "Comunidade de São Bento (todos os setores) · N S Aparecida (Juncal) · Salto do Meio · Salto de Baixo · São João Batista (Portal) · N S das Graças (Mantiqueira) · Pastoral Missionária SC e SB · Santuário"
+    },
+    eventos: [
+      { h: "14h–17h", at: "Atendimento Paroquial", loc: "Secretaria Paroquial", resp: "Pe. Robson", dest: false },
+      { h: "18h", at: "Hora Santa (Apostolado da Oração do Juncal, São Bento e Matriz)", loc: "Matriz", resp: "Apostolado", dest: false },
+      { h: "18h30", at: "Bênção do Santíssimo", loc: "Matriz", resp: "Diác. Wagner", dest: false },
+      { h: "19h", at: "Abertura da VI MISSÃO JOVEM ARQUIDIOCESANA", loc: "Caldas", resp: "Juventude", dest: true },
+      { h: "19h", at: "Santa Missa da Novena (2º dia) — Celebrante: Pe. Anderson (Jacutinga/MG)", loc: "Matriz", resp: "Pe. Anderson", dest: true },
+      { h: "20h30", at: "AJUDE e Apresentação Musical com Marques", loc: "Centro Pastoral", resp: "Festeiros", dest: true }
+    ]
+  },
+  {
+    dia: 18, semana: "Sábado", tipo: "novena",
+    tags: ["3º Dia da Novena"],
+    novena: {
+      tema: "A mesa da Eucaristia constrói a unidade da Igreja",
+      biblica: '"Porque há um só pão, nós, embora muitos, somos um só corpo." (1Cor 10,17)',
+      entrada: "Josino Pereira e Família",
+      convidados: "Pastoral Familiar (Cambuí, Camanducaia, Itapeva, Extrema, Toledo, Munhoz) · Grupos ECC de Itapeva e Extrema · Comunidade Santa Cruz (Forjos e Barreiro) · São Francisco de Assis (Itamarati) · Imaculada Conceição (Godoi) · Sagrada Família (Matão) · Grupo de Jovens JUSVI"
+    },
+    eventos: [
+      { h: "8h–12h", at: "Atendimento Paroquial", loc: "Secretaria Paroquial", resp: "Caio e Simone", dest: false },
+      { h: "17h", at: "Hora Santa (Pastoral Familiar)", loc: "Matriz", resp: "Pastoral Familiar", dest: false },
+      { h: "17h30", at: "Bênção do Santíssimo", loc: "Matriz", resp: "Diác. Wagner", dest: false },
+      { h: "18h", at: "Santa Missa da Novena (3º dia) — Celebrante: Pe. Denis Francisco Rosa Oliveira (Borda da Mata/MG)", loc: "Matriz", resp: "Pe. Denis", dest: true },
+      { h: "19h30", at: "VI MISSÃO JOVEM ARQUIDIOCESANA", loc: "Caldas", resp: "Pe. Robson", dest: true },
+      { h: "20h30", at: "AJUDE e Apresentação Musical com Messias e Morais", loc: "Centro Pastoral", resp: "Festeiros", dest: true }
+    ]
+  },
+  {
+    dia: 19, semana: "Domingo", tipo: "novena",
+    tags: ["4º Dia da Novena", "Férias da Catequese"],
+    novena: {
+      tema: "Eucaristia e caridade: amar como Jesus amou",
+      biblica: '"Amai-vos uns aos outros como eu vos amei." (Jo 13,34)',
+      entrada: "Paulo Freitas e Família",
+      convidados: "Grupo de Oração Efatá · Grupo de Oração Jovem · Grupo Jovem Betânia · Ajude a Minha Família · Grupo de Oração Divina Misericórdia (Camanducaia)"
+    },
+    eventos: [
+      { h: "7h", at: "Celebração", loc: "Matriz", resp: "Diác. Wagner", dest: false },
+      { h: "9h", at: "Celebração na comunidade N S Aparecida", loc: "Juncal", resp: "Diác. Wagner", dest: false },
+      { h: "9h", at: "Celebração na comunidade São Benedito", loc: "Pessegueiro de Baixo", resp: "Eduardo Lima", dest: false },
+      { h: "9h", at: "Missa na comunidade São Pedro", loc: "Jardim", resp: "Pe. Octávio", dest: true },
+      { h: "11h", at: "Missa", loc: "Matriz", resp: "Pe. Octávio", dest: true },
+      { h: "16h", at: "Celebração na comunidade São Bento", loc: "Tenentes Urbano", resp: "Diác. Wagner", dest: false },
+      { h: "16h", at: "Missa de encerramento da IV Missão Jovem", loc: "Caldas", resp: "Dom Majella", dest: true },
+      { h: "17h", at: "Hora Santa (Pastoral do Batismo e Plantão de Oração)", loc: "Matriz", resp: "Pastoral", dest: false },
+      { h: "17h30", at: "Bênção do Santíssimo", loc: "Matriz", resp: "Diác. Wagner", dest: false },
+      { h: "18h", at: "Santa Missa da Novena (4º dia) — Celebrante: Pe. Eder Pires Brito (Canção Nova)", loc: "Matriz", resp: "Pe. Eder", dest: true },
+      { h: "19h30", at: "AJUDE e Apresentação Musical com Morgan", loc: "Centro Pastoral", resp: "Festeiros", dest: true },
+      { h: "20h", at: "Missa", loc: "Matriz", resp: "Pe. Robson", dest: false }
+    ]
+  },
+  {
+    dia: 20, semana: "2ª Feira", tipo: "novena",
+    tags: ["5º Dia da Novena"],
+    novena: {
+      tema: "Chamados à missão: ide sem medo anunciar o Evangelho",
+      biblica: '"Ai de mim se eu não anunciar o Evangelho!" (1Cor 9,16)',
+      entrada: "Delton Lima e Família",
+      convidados: "Comunidade São Pedro (Jardim) · Santa Teresinha do Menino Jesus (Vila Rica) · Santíssima Trindade (Agenor) · N S das Graças (Bela Vista)"
+    },
+    eventos: [
+      { h: "18h", at: "Hora Santa (Grupo das Mil Ave-Maria do Juncal e do Jardim)", loc: "Matriz", resp: "Grupos", dest: false },
+      { h: "18h30", at: "Bênção do Santíssimo", loc: "Matriz", resp: "Diác. Wagner", dest: false },
+      { h: "19h", at: "Santa Missa da Novena em Pouso Alegre", loc: "Paróquia São Cristóvão — PA", resp: "Pe. Robson", dest: true },
+      { h: "19h", at: "Santa Missa da Novena (5º dia) — Celebrante: Pe. Edson Aparecido da Silva (Gonçalves/MG)", loc: "Matriz", resp: "Pe. Edson Ap.", dest: true },
+      { h: "20h30", at: "AJUDE e Apresentação Musical com Paulo Garcia", loc: "Centro Pastoral", resp: "Festeiros", dest: true }
+    ]
+  },
+  {
+    dia: 21, semana: "3ª Feira", tipo: "novena",
+    tags: ["6º Dia da Novena"],
+    novena: {
+      tema: "Cristo caminha conosco nas estradas da vida",
+      biblica: '"Jesus aproximou-se e começou a caminhar com eles." (Lc 24,15)',
+      entrada: "Dona Cidinha / Fernando e Família",
+      convidados: "Comunidade Santo Antônio (Roseira – todos os setores) · São Sebastião (Posses) · N S de Fátima (Cuica e Cachoeira)"
+    },
+    eventos: [
+      { h: "14h–17h", at: "Atendimento Paroquial", loc: "Secretaria Paroquial", resp: "Pe. Robson", dest: false },
+      { h: "18h", at: "Hora Santa (Pastoral da Saúde)", loc: "Matriz", resp: "Pastoral da Saúde", dest: false },
+      { h: "18h30", at: "Bênção do Santíssimo", loc: "Matriz", resp: "Diác. Wagner", dest: false },
+      { h: "19h", at: "Santa Missa da Novena (6º dia) — Celebrante: Pe. Márcio Mota Oliveira (Santa Rita de Caldas)", loc: "Matriz", resp: "Pe. Márcio Mota", dest: true },
+      { h: "20h30", at: "AJUDE e Apresentação Musical com Tiago Marques", loc: "Centro Pastoral", resp: "Festeiros", dest: true }
+    ]
+  },
+  {
+    dia: 22, semana: "4ª Feira", tipo: "novena",
+    tags: ["7º Dia da Novena"],
+    novena: {
+      tema: "Eucaristia: fonte de reconciliação e paz",
+      biblica: '"Felizes os que promovem a paz." (Mt 5,9)',
+      entrada: "Dona Maria Miranda (Maria do Pastel) e Família",
+      convidados: "Comunidade Santo Antônio (Furnas e Pires) · São Benedito (Fronteira e Pessegueiros de Baixo) · N S Aparecida (Rodeiro)"
+    },
+    eventos: [
+      { h: "9h–11h30", at: "Visita aos enfermos – bênçãos", loc: "Casas e hospital", resp: "Pe. Robson", dest: false },
+      { h: "18h", at: "Hora Santa (Grupo Efatá e Grupo de Oração Jovem)", loc: "Matriz", resp: "Efatá / GOJ", dest: false },
+      { h: "18h30", at: "Bênção do Santíssimo", loc: "Matriz", resp: "Diác. Wagner", dest: false },
+      { h: "19h", at: "Santa Missa da Novena (7º dia) — Celebrante: Pe. Jésus Andrade Guimarães (Pouso Alegre) | Pregador: Diác. Leonardo Henrique (Bueno Brandão)", loc: "Matriz", resp: "Pe. Jésus Andrade", dest: true },
+      { h: "20h30", at: "AJUDE e Apresentação Musical com Dan Alvarenga", loc: "Centro Pastoral", resp: "Festeiros", dest: true }
+    ]
+  },
+  {
+    dia: 23, semana: "5ª Feira", tipo: "novena",
+    tags: ["8º Dia da Novena (No Campo)"],
+    novena: {
+      tema: "Família: pequena Igreja reunida ao redor da mesa do Senhor",
+      biblica: '"Quanto a mim e minha família, serviremos ao Senhor." (Js 24,15)',
+      entrada: "Djalma Amaral e Família",
+      convidados: "Comunidades de Pessegueiros de Cima · São Brás · São José (Fisgão) · São Judas (Cambuí) · São Benedito (Cambuí) · Mãe Rainha · Santa Teresinha · Vila Santo Antônio (Cambuí) · N S das Graças (Senador Amaral) · Serra do Cabral · Posses · Campos do Raposo · São João Batista (Costas) · São Mateus (Camanducaia) · Terço dos Homens e das Mulheres de Congonhal, Bom Repouso, Cambuí, Camanducaia, Itapeva, Extrema, Toledo e Munhoz"
+    },
+    eventos: [
+      { h: "9h–11h30", at: "Confissões", loc: "Matriz", resp: "Pe. Robson", dest: false },
+      { h: "15h30", at: "Missa e Bênção do Santíssimo", loc: "Matriz", resp: "Pe. Robson", dest: true },
+      { h: "19h", at: "Santa Missa Campal da Novena (8º dia) — Celebrante: Pe. Antônio Maria | Pregador: Diác. Lucas Lázaro (Paraisópolis)", loc: "Campo", resp: "Pe. Antônio Maria", dest: true },
+      { h: "21h", at: "AJUDE e Show com Rafael Lopes", loc: "Campo", resp: "Rafael Lopes", dest: true }
+    ]
+  },
+  {
+    dia: 24, semana: "6ª Feira", tipo: "novena",
+    tags: ["9º Dia da Novena (No Campo)", "10 ANOS DA PARÓQUIA ✨"],
+    novena: {
+      tema: "Juventude e vocação: partir com Cristo para a missão",
+      biblica: '"Vem e segue-me." (Mt 19,21)',
+      entrada: "Adilson/Denilson e Família · Família do Sr. Arsênio (doador do terreno da Matriz)",
+      convidados: "Paróquias do Setor Extremo-Sul · Crismandos e crismados · Grupo de Oração Jovem · Todas as Comunidades, Pastorais e Movimentos · Autoridades Civis e Militares"
+    },
+    eventos: [
+      { h: "19h", at: "Santa Missa Solene Campal — Aniversário de 10 anos da Paróquia (9º dia da Novena) | Presidida por Dom José Luiz Majella Delgado, C.Ss.R., Arcebispo Metropolitano de Pouso Alegre | Concelebrada pelos padres do Setor Extremo-Sul", loc: "Campo", resp: "Dom Majella", dest: true },
+      { h: "21h", at: "AJUDE e Show com Corda Bamba", loc: "Campo", resp: "Corda Bamba", dest: true }
+    ]
+  },
+  // === FESTA ===
+  {
+    dia: 25, semana: "Sábado", tipo: "festa",
+    tags: ["DIA DE SÃO CRISTÓVÃO 🎉", "No Campo"],
+    novena: {
+      tema: "Servir com humildade à exemplo de São Cristóvão",
+      biblica: '"Quem quiser ser o maior, seja aquele que serve." (Mt 20,26)',
+      entrada: "Família do Pe. Robson, do Diác. Wagner e Funcionários da paróquia e seus familiares",
+      convidados: "Ministros Extraordinários da Comunhão Eucarística · Apostolado da Oração · Coroinhas · Acólitos · Crianças da Primeira Eucaristia · Caminhoneiros de Extrema"
+    },
+    eventos: [
+      { h: "8h", at: "Hora Santa — Intenção dos motoristas, pessoas com medo/traumas de dirigir e quem está tirando a CNH", loc: "Matriz", resp: "Pe. Robson", dest: false },
+      { h: "9h", at: "Missa da Festa do Padroeiro na Matriz + Procissão com o andor de São Cristóvão e São Benedito pelas ruas | Pregação: Diác. Wagner | Bênção dos motoristas e chaves de veículos", loc: "Matriz", resp: "Pe. Robson", dest: true },
+      { h: "16h", at: "Missa Solene Campal da Festa do Padroeiro | Bênção dos motoristas, chaves e CNH | Entrada da imagem: Caminhoneiros de Extrema", loc: "Campo", resp: "Pe. Robson", dest: true },
+      { h: "18h", at: "Show com Irmã Greice Maria e Ministério dos Jovens 'Gerados por Maria'", loc: "Campo", resp: "Ir. Greice / Jovens", dest: true },
+      { h: "20h", at: "Show da Celebração dos 10 anos da Paróquia com Adriana Arydes", loc: "Campo", resp: "Adriana Arydes", dest: true },
+      { h: "22h", at: "Show com Ed Marques", loc: "Campo", resp: "Ed Marques", dest: true }
+    ]
+  },
+  {
+    dia: 26, semana: "Domingo", tipo: "festa",
+    tags: ["Carreata de São Cristóvão 🚗", "ENCERRAMENTO DA FESTA"],
+    novena: {
+      tema: "Eucaristia: caminho do amor que nos conduz à missão",
+      biblica: '"Permanecei no meu amor." (Jo 15,9) | "Ide, pois, fazei discípulos." (Mt 28,19)',
+      entrada: "Todos os fiéis e motoristas",
+      convidados: "Todas as Comunidades, Pastorais e Movimentos da paróquia · Autoescolas de Extrema · Corpo de Bombeiros"
+    },
+    eventos: [
+      { h: "7h", at: "Missa na Matriz com presença dos motoristas, Autoescolas e Corpo de Bombeiros | Pregação: Diác. Wagner", loc: "Matriz", resp: "Pe. Robson", dest: true },
+      { h: "8h30", at: "Tradicional Carreata de São Cristóvão — saindo da Matriz (imagem conduzida pelo Carro de Bombeiros) → Av. Tancredo Neves (aspersão com água benta)", loc: "Saindo da Matriz", resp: "Pe. Robson", dest: true },
+      { h: "11h", at: "Festival de Violas", loc: "Campo", resp: "Violeiros", dest: true },
+      { h: "12h", at: "Almoço da Festa de São Cristóvão", loc: "Campo / Barracas", resp: "Festeiros", dest: false },
+      { h: "17h", at: "Orquestra de Viola de Joanópolis", loc: "Campo", resp: "Violeiros", dest: true },
+      { h: "18h", at: "Santa Missa Solene de Encerramento da Festa de São Cristóvão + Anúncio dos Festeiros 2027 + Sorteio da Ação entre Amigos", loc: "Campo", resp: "Pe. Robson", dest: true },
+      { h: "19h", at: "Show com Messias e Morais (Banda)", loc: "Campo", resp: "Messias e Morais", dest: true }
+    ]
+  },
+  // Resto de julho
+  {
+    dia: 27, semana: "2ª Feira", tipo: "normal", tags: [],
+    eventos: [
+      { h: "19h30", at: "Terço dos Homens", loc: "Matriz", resp: "Coordenação", dest: false },
+      { h: "19h30", at: "Missa no Setor São Miguel", loc: "Tenentes (Pedroso)", resp: "Pe. Octávio", dest: false }
+    ]
+  },
+  {
+    dia: 28, semana: "3ª Feira", tipo: "normal", tags: [],
+    eventos: [
+      { h: "19h", at: "Celebração no Setor São Bento", loc: "Tenentes - 3", resp: "Diác. Wagner", dest: false }
+    ]
+  },
+  {
+    dia: 29, semana: "4ª Feira", tipo: "normal", tags: [],
+    eventos: [
+      { h: "19h", at: "Celebração no Setor", loc: "Tenentes - 4", resp: "Diác. Wagner", dest: false },
+      { h: "19h30", at: "Missa", loc: "Matriz", resp: "Pe. Octávio", dest: false }
+    ]
+  },
+  {
+    dia: 30, semana: "5ª Feira", tipo: "normal", tags: [],
+    eventos: [
+      { h: "15h30", at: "Missa e Bênção do Santíssimo", loc: "Matriz", resp: "Pe. Octávio", dest: false },
+      { h: "19h15", at: "Grupo de Oração Efatá", loc: "Matriz", resp: "Núcleo", dest: false },
+      { h: "19h30", at: "Celebração no Setor São Rafael", loc: "Tenentes - 5", resp: "Diác. Wagner", dest: false }
+    ]
+  },
+  {
+    dia: 31, semana: "6ª Feira", tipo: "normal", tags: [],
+    eventos: [
+      { h: "19h", at: "Missa na Comunidade Nossa Senhora das Graças", loc: "Mantiqueira", resp: "Pe. Octávio", dest: true },
+      { h: "19h", at: "Celebração na comunidade São João Batista", loc: "Portal", resp: "Diác. Wagner", dest: false }
+    ]
+  }
+];
+
+// ══ Estado da aplicação ══
+let diasData = JSON.parse(localStorage.getItem('agendaPastoral_v2') || 'null') || clonarDados(DIAS_INIT);
+let editando = null; // { diaIdx, eventoIdx }
+
+function clonarDados(d) {
+  return d.map(dia => ({
+    ...dia,
+    eventos: dia.eventos.map(e => ({
+      ...e,
+      status: e.status || 'pendente',
+      obs: e.obs || ''
+    }))
+  }));
+}
+
+function salvarStorage() {
+  localStorage.setItem('agendaPastoral_v2', JSON.stringify(diasData));
+}
+
+// ══ RENDER ══
+function render() {
+  const wrap = document.getElementById('mainWrap');
+  const busca = (document.getElementById('filtroBusca')?.value || '').toLowerCase();
+  const fStatus = document.getElementById('filtroStatus')?.value || '';
+  const fResp = document.getElementById('filtroResp')?.value || '';
+
+  // popular select responsáveis
+  const resps = new Set();
+  diasData.forEach(d => d.eventos.forEach(e => resps.add(e.resp.trim())));
+  const sel = document.getElementById('filtroResp');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">Todos os responsáveis</option>';
+  [...resps].sort().forEach(r => {
+    const o = document.createElement('option');
+    o.value = r; o.textContent = r;
+    if (r === cur) o.selected = true;
+    sel.appendChild(o);
+  });
+
+  let totalVis = 0, cConf = 0, cPend = 0, cCanc = 0, cReal = 0;
+
+  wrap.innerHTML = '';
+  diasData.forEach((dia, diaIdx) => {
+    const eventosFiltrados = dia.eventos.filter(e => {
+      const txt = (e.at + ' ' + e.loc + ' ' + e.resp).toLowerCase();
+      const okBusca = !busca || txt.includes(busca);
+      const okStatus = !fStatus || e.status === fStatus;
+      const okResp = !fResp || e.resp.trim() === fResp;
+      return okBusca && okStatus && okResp;
+    });
+
+    // contar stats
+    dia.eventos.forEach(e => {
+      const st = e.status || 'pendente';
+      if (st === 'confirmado') cConf++;
+      else if (st === 'pendente') cPend++;
+      else if (st === 'cancelado') cCanc++;
+      else if (st === 'realizado') cReal++;
+    });
+    totalVis += eventosFiltrados.length;
+
+    const secEl = document.createElement('div');
+    secEl.className = 'dia-section';
+    secEl.id = `dia-${diaIdx}`;
+
+    // Badge tags
+    let badgesHtml = '';
+    if (dia.tipo === 'novena') badgesHtml += `<span class="badge badge-novena">${dia.tags[0]||'Novena'}</span>`;
+    if (dia.tipo === 'festa')  badgesHtml += `<span class="badge badge-festa">${dia.tags[0]||'Festa'}</span>`;
+    if (dia.tags.some(t => t.includes('Reunião'))) badgesHtml += `<span class="badge badge-reuniao">Reunião</span>`;
+    if (dia.tags.some(t => t.includes('ROMARIA'))) badgesHtml += `<span class="badge badge-romaria">Romaria</span>`;
+
+    const tagsExtra = dia.tags.filter((_, i) => i > 0 || (dia.tipo !== 'novena' && dia.tipo !== 'festa')).map(t => `<span style="font-size:0.67rem;opacity:0.65;margin-left:4px">${t}</span>`).join('');
+
+    secEl.innerHTML = `
+      <div class="dia-header ${dia.tipo}" onclick="toggleDia(${diaIdx})" id="header-${diaIdx}">
+        <span class="dia-num">${dia.dia}</span>
+        <div class="dia-info">
+          <h3>${dia.semana}${tagsExtra}</h3>
+          <p>Julho 2026 · ${dia.eventos.length} evento${dia.eventos.length!==1?'s':''}</p>
+        </div>
+        <div class="dia-badge-wrap">${badgesHtml}</div>
+        <span class="colapso-icone" id="icone-${diaIdx}">▼</span>
+      </div>
+      <div class="dia-eventos" id="eventos-${diaIdx}">
+        ${dia.novena ? renderNovenaDetalhe(dia.novena) : ''}
+        <table class="eventos-table">
+          <thead>
+            <tr>
+              <th>Horário</th><th>Atividade / Celebração</th><th>Local</th>
+              <th>Responsável</th><th>Status</th><th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-${diaIdx}">
+            ${dia.eventos.map((e, ei) => renderLinha(e, diaIdx, ei)).join('')}
+            <tr class="add-evento-row" onclick="abrirModalNovo(${diaIdx})">
+              <td colspan="6">＋ Adicionar evento neste dia</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+    wrap.appendChild(secEl);
+  });
+
+  // Stats
+  document.getElementById('statTotal').textContent = diasData.reduce((s,d)=>s+d.eventos.length,0);
+  document.getElementById('statConfirmado').textContent = cConf;
+  document.getElementById('statPendente').textContent = cPend;
+  document.getElementById('statCancelado').textContent = cCanc;
+  document.getElementById('statRealizado').textContent = cReal;
+  document.getElementById('contadorFiltro').textContent = `${totalVis} visível${totalVis!==1?'s':''}`;
+}
+
+function renderNovenaDetalhe(n) {
+  return `
+    <div class="novena-detalhe">
+      <div class="tema">✝ ${n.tema}</div>
+      <div class="biblica">${n.biblica}</div>
+      <div class="convidados">Entrada da imagem: ${n.entrada}</div>
+      <div class="convidados-lista">${n.convidados}</div>
+    </div>
+  `;
+}
+
+function renderLinha(e, diaIdx, ei) {
+  const st = e.status || 'pendente';
+  const chips = { pendente: 'status-pendente', confirmado: 'status-confirmado', cancelado: 'status-cancelado', realizado: 'status-realizado' };
+  const labels = { pendente: 'Pendente', confirmado: 'Confirmado', cancelado: 'Cancelado', realizado: 'Realizado' };
+  return `
+    <tr class="${e.dest ? 'destaque' : ''}">
+      <td class="td-horario">${e.h}</td>
+      <td class="td-atividade">${e.at}${e.obs ? `<br><span style="font-size:0.72rem;color:#888;font-style:italic">${e.obs}</span>` : ''}</td>
+      <td class="td-local">${e.loc}</td>
+      <td class="td-resp">${e.resp}</td>
+      <td class="td-status">
+        <button class="status-chip ${chips[st]}" onclick="alternarStatus(${diaIdx},${ei})">${labels[st]}</button>
+      </td>
+      <td class="td-acoes">
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <button class="btn-acao btn-editar" onclick="abrirModalEditar(${diaIdx},${ei})">✏ Editar</button>
+          <button class="btn-acao btn-excluir" onclick="excluirEvento(${diaIdx},${ei})">✕</button>
+        </div>
+      </td>
+    </tr>
+  `;
+}
+
+// ══ INTERAÇÕES ══
+function toggleDia(idx) {
+  const el = document.getElementById(`eventos-${idx}`);
+  const ic = document.getElementById(`icone-${idx}`);
+  el.classList.toggle('aberto');
+  ic.classList.toggle('aberto');
+}
+
+function expandirTodos() {
+  diasData.forEach((_, i) => {
+    document.getElementById(`eventos-${i}`)?.classList.add('aberto');
+    document.getElementById(`icone-${i}`)?.classList.add('aberto');
+  });
+}
+
+function recolherTodos() {
+  diasData.forEach((_, i) => {
+    document.getElementById(`eventos-${i}`)?.classList.remove('aberto');
+    document.getElementById(`icone-${i}`)?.classList.remove('aberto');
+  });
+}
+
+function filtrar() { render(); }
+
+function alternarStatus(diaIdx, eventoIdx) {
+  const ciclo = ['pendente', 'confirmado', 'realizado', 'cancelado'];
+  const e = diasData[diaIdx].eventos[eventoIdx];
+  const cur = e.status || 'pendente';
+  const next = ciclo[(ciclo.indexOf(cur) + 1) % ciclo.length];
+  e.status = next;
+  salvarStorage();
+  // Re-render apenas o tbody deste dia
+  const tbody = document.getElementById(`tbody-${diaIdx}`);
+  if (tbody) {
+    tbody.innerHTML = diasData[diaIdx].eventos.map((ev, ei) => renderLinha(ev, diaIdx, ei)).join('') +
+      `<tr class="add-evento-row" onclick="abrirModalNovo(${diaIdx})"><td colspan="6">＋ Adicionar evento neste dia</td></tr>`;
+  }
+  atualizarStats();
+  mostrarToast(`Status alterado para "${next}"`);
+}
+
+function atualizarStats() {
+  let cConf=0,cPend=0,cCanc=0,cReal=0;
+  diasData.forEach(d => d.eventos.forEach(e => {
+    const st = e.status||'pendente';
+    if(st==='confirmado')cConf++; else if(st==='pendente')cPend++;
+    else if(st==='cancelado')cCanc++; else if(st==='realizado')cReal++;
+  }));
+  document.getElementById('statTotal').textContent = diasData.reduce((s,d)=>s+d.eventos.length,0);
+  document.getElementById('statConfirmado').textContent = cConf;
+  document.getElementById('statPendente').textContent = cPend;
+  document.getElementById('statCancelado').textContent = cCanc;
+  document.getElementById('statRealizado').textContent = cReal;
+}
+
+function excluirEvento(diaIdx, eventoIdx) {
+  if (!confirm('Remover este evento da agenda?')) return;
+  diasData[diaIdx].eventos.splice(eventoIdx, 1);
+  salvarStorage();
+  render();
+  mostrarToast('Evento removido.');
+}
+
+function abrirModalEditar(diaIdx, eventoIdx) {
+  const e = diasData[diaIdx].eventos[eventoIdx];
+  document.getElementById('modalTitulo').textContent = 'Editar Evento';
+  document.getElementById('editDiaIdx').value = diaIdx;
+  document.getElementById('editEventoIdx').value = eventoIdx;
+  document.getElementById('editHorario').value = e.h;
+  document.getElementById('editAtividade').value = e.at;
+  document.getElementById('editLocal').value = e.loc;
+  document.getElementById('editResp').value = e.resp;
+  document.getElementById('editStatus').value = e.status || 'pendente';
+  document.getElementById('editObs').value = e.obs || '';
+  document.getElementById('editDestaque').value = e.dest ? 'true' : 'false';
+  editando = { diaIdx, eventoIdx };
+  document.getElementById('modalOverlay').classList.add('visivel');
+}
+
+function abrirModalNovo(diaIdx) {
+  document.getElementById('modalTitulo').textContent = 'Adicionar Evento — Dia ' + diasData[diaIdx].dia + '/07';
+  document.getElementById('editDiaIdx').value = diaIdx;
+  document.getElementById('editEventoIdx').value = -1;
+  document.getElementById('editHorario').value = '';
+  document.getElementById('editAtividade').value = '';
+  document.getElementById('editLocal').value = '';
+  document.getElementById('editResp').value = '';
+  document.getElementById('editStatus').value = 'pendente';
+  document.getElementById('editObs').value = '';
+  document.getElementById('editDestaque').value = 'false';
+  editando = { diaIdx, eventoIdx: -1 };
+  document.getElementById('modalOverlay').classList.add('visivel');
+}
+
+function fecharModal() {
+  document.getElementById('modalOverlay').classList.remove('visivel');
+  editando = null;
+}
+
+function salvarEvento() {
+  const diaIdx = parseInt(document.getElementById('editDiaIdx').value);
+  const eventoIdx = parseInt(document.getElementById('editEventoIdx').value);
+  const novEvento = {
+    h: document.getElementById('editHorario').value.trim(),
+    at: document.getElementById('editAtividade').value.trim(),
+    loc: document.getElementById('editLocal').value.trim(),
+    resp: document.getElementById('editResp').value.trim(),
+    status: document.getElementById('editStatus').value,
+    obs: document.getElementById('editObs').value.trim(),
+    dest: document.getElementById('editDestaque').value === 'true'
+  };
+  if (!novEvento.at) { alert('A atividade é obrigatória.'); return; }
+  if (eventoIdx === -1) {
+    diasData[diaIdx].eventos.push(novEvento);
+    mostrarToast('Evento adicionado com sucesso!');
+  } else {
+    diasData[diaIdx].eventos[eventoIdx] = novEvento;
+    mostrarToast('Evento atualizado com sucesso!');
+  }
+  salvarStorage();
+  fecharModal();
+  render();
+  document.getElementById(`eventos-${diaIdx}`)?.classList.add('aberto');
+  document.getElementById(`icone-${diaIdx}`)?.classList.add('aberto');
+}
+
+// ══ EXPORTAR CSV ══
+function exportarCSV() {
+  let csv = 'Dia;Semana;Horário;Atividade;Local;Responsável;Status;Observações\n';
+  diasData.forEach(d => {
+    d.eventos.forEach(e => {
+      const linha = [
+        d.dia, d.semana, e.h,
+        '"'+e.at.replace(/"/g,'""')+'"',
+        '"'+e.loc+'"', '"'+e.resp+'"',
+        e.status||'pendente', '"'+(e.obs||'')+'"'
+      ].join(';');
+      csv += linha + '\n';
+    });
+  });
+  const blob = new Blob(['\uFEFF'+csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'Agenda_Pastoral_Julho2026.csv';
+  a.click(); URL.revokeObjectURL(url);
+  mostrarToast('CSV exportado com sucesso!');
+}
+
+function imprimirAgenda() {
+  expandirTodos();
+  setTimeout(() => window.print(), 400);
+}
+
+function resetarDados() {
+  if (confirm('Isso vai apagar TODAS as alterações e restaurar os dados originais. Tem certeza?')) {
+    localStorage.removeItem('agendaPastoral_v2');
+    diasData = clonarDados(DIAS_INIT);
+    render();
+    mostrarToast('Dados restaurados para o original.');
+  }
+}
+
+// ══ TOAST ══
+let toastTimer;
+function mostrarToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('visivel');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('visivel'), 2800);
+}
+
+// ══ FECHAR MODAL COM ESC ══
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharModal(); });
+document.getElementById('modalOverlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('modalOverlay')) fecharModal();
+});
+
+// ══ INICIALIZAR ══
+render();
+
+// Expandir automaticamente dias da novena/festa
+diasData.forEach((d, i) => {
+  if (d.tipo === 'novena' || d.tipo === 'festa') {
+    document.getElementById(`eventos-${i}`)?.classList.add('aberto');
+    document.getElementById(`icone-${i}`)?.classList.add('aberto');
+  }
+});
+</script>
+
+<!-- Botão reset discreto no rodapé -->
+<div style="background:var(--azul-profundo);padding:12px 24px;text-align:right">
+  <button class="btn btn-perigo" onclick="resetarDados()" style="font-size:0.7rem">
+    ↺ Restaurar dados originais
+  </button>
+  <span style="color:rgba(255,255,255,0.3);font-size:0.68rem;margin-left:16px">
+    Paróquia São Cristóvão e São Benedito · Extrema/MG · Julho 2026
+  </span>
+</div>
+
+<style>
+  @media print {
+    header, .filtros-bar, .legenda, .stats-bar, .banner-novena,
+    .td-acoes, thead th:last-child, .add-evento-row,
+    [onclick~="resetarDados"] { display: none !important; }
+    body { background: white; }
+    .main-wrap { padding: 0; background: white; }
+    .dia-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</body>
+</html>
